@@ -118,13 +118,17 @@ react-native-polyicon/
 
 ## Release Process
 
-Releases are automated via GitHub Actions. When a commit is pushed to `main` with a bumped version in `package.json`, the CI/CD pipeline automatically publishes to npm.
+To release a new version:
 
-To bump the version:
 ```bash
 npm version patch   # 1.0.0 -> 1.0.1
 npm version minor   # 1.0.0 -> 1.1.0
 npm version major   # 1.0.0 -> 2.0.0
+
+npm run build
+npm publish --access public
+
+git push origin main --tags
 ```
 
 ## License
