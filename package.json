@@ -1,6 +1,6 @@
 {
   "name": "react-native-polyicon",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Zero-config icon font generator for React Native. Turn your SVGs into a sleek, type-safe icon font in seconds.",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
