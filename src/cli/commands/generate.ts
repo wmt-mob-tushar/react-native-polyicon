@@ -8,6 +8,8 @@ export interface GenerateCommandOptions {
   config?: string;
   verbose: boolean;
   recursive: boolean;
+  skipLink?: boolean;
+  skipInstall?: boolean;
 }
 
 export async function runGenerate(
@@ -62,6 +64,8 @@ export async function runGenerate(
       projectDir,
       verbose: options.verbose,
       recursive: options.recursive,
+      skipLink: options.skipLink,
+      skipInstall: options.skipInstall,
     });
   } catch (err) {
     logger.error(`Generation failed: ${(err as Error).message}`);

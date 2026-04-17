@@ -9,3 +9,4 @@ export { loadSvgs, SvgIcon } from './generator/svg-loader';
 export { generateFont, FontGlyph, FontResult } from './generator/font-generator';
 export { generateFontelloConfig, FontelloConfig } from './generator/config-generator';
 export { generateComponent } from './generator/component-generator';
+export { autoLink } from './generator/auto-link';

@@ -61,27 +61,14 @@ npx react-native-polyicon generate
 > - Fontello config: `src/icons/config.json`
 > - Icon component: `src/icons/Icon.tsx`
 
-### 4. Link the Font
+> **That's it!** The `generate` command **automatically**:
+> - Installs `react-native-vector-icons` if missing
+> - Creates/updates `react-native.config.js` with the font path
+> - Runs `npx react-native-asset` to link fonts
+>
+> To skip auto-linking, use `--no-link`.
 
-Add the font path to your `react-native.config.js`:
-
-```javascript
-module.exports = {
-  project: {
-    ios: {},
-    android: {},
-  },
-  assets: ['./src/assets/fonts/'],
-};
-```
-
-Then link the assets:
-
-```bash
-npx react-native-asset
-```
-
-### 5. Use Icons
+### 4. Use Icons
 
 ```tsx
 import { Icon } from './src/icons/Icon';
@@ -167,6 +154,8 @@ A ready-to-use React Native component wrapping `react-native-vector-icons`. Incl
 
 | Option | Command | Description |
 | :--- | :--- | :--- |
+| **Skip Auto-Link** | `npx react-native-polyicon generate --no-link` | Skip dependency install, config update, and font linking. |
+| **Skip Install Only** | `npx react-native-polyicon generate --no-install` | Still link config/fonts but don't install react-native-vector-icons. |
 | **Recursive Scanning** | `npx react-native-polyicon generate --recursive` | Include SVG files from subfolders. |
 | **Verbose Mode** | `npx react-native-polyicon generate --verbose` | Detailed logging for debugging. |
 | **Custom Config** | `npx react-native-polyicon generate --config path/to/config.yaml` | Use a custom config file. |

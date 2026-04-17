@@ -28,11 +28,15 @@ export function createCli(): Command {
     .option('-c, --config <path>', 'Path to configuration file')
     .option('-v, --verbose', 'Enable verbose logging', false)
     .option('-r, --recursive', 'Scan SVG subdirectories recursively', false)
+    .option('--no-link', 'Skip auto-linking (dependency install, react-native.config.js update, font linking)')
+    .option('--no-install', 'Skip installing react-native-vector-icons if missing')
     .action(async (options) => {
       await runGenerate(process.cwd(), {
         config: options.config,
         verbose: options.verbose,
         recursive: options.recursive,
+        skipLink: options.link === false,
+        skipInstall: options.install === false,
       });
     });
 

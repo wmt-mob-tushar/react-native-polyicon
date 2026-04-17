@@ -5,16 +5,19 @@ import { loadSvgs } from './svg-loader';
 import { generateFont } from './font-generator';
 import { generateFontelloConfig } from './config-generator';
 import { generateComponent } from './component-generator';
+import { autoLink } from './auto-link';
 
 export interface GenerateOptions {
   config: PolyiconConfig;
   projectDir: string;
   verbose: boolean;
   recursive: boolean;
+  skipLink?: boolean;
+  skipInstall?: boolean;
 }
 
 export async function generate(options: GenerateOptions): Promise<void> {
-  const { config, projectDir, verbose, recursive } = options;
+  const { config, projectDir, verbose, recursive, skipLink, skipInstall } = options;
   const logger = new Logger(verbose);
 
   const startTime = Date.now();
@@ -61,6 +64,16 @@ export async function generate(options: GenerateOptions): Promise<void> {
     logger
   );
 
+  // Auto-link: install dependencies, update react-native.config.js, link fonts
+  if (!skipLink) {
+    try {
+      await autoLink(config, projectDir, logger, skipInstall ?? false);
+    } catch (err) {
+      logger.warning(`Auto-link step failed: ${(err as Error).message}`);
+      logger.info('  You can re-run with --no-link and link manually.');
+    }
+  }
+
   // Summary
   const elapsed = ((Date.now() - startTime) / 1000).toFixed(2);
   logger.newline();
@@ -72,19 +85,18 @@ export async function generate(options: GenerateOptions): Promise<void> {
   logger.info(`  Config:    ${config.output.config_file}`);
   logger.info(`  Component: ${config.output.component_file}`);
   logger.newline();
-  logger.info('Next steps:');
-  logger.info('  1. Ensure react-native-vector-icons is installed:');
-  logger.info('     npm install react-native-vector-icons');
-  logger.newline();
-  logger.info('  2. Link the font in react-native.config.js:');
-  logger.info(`     assets: ['./${path.dirname(config.output.font_file)}/']`);
-  logger.newline();
-  logger.info('  3. Run font linking:');
-  logger.info('     npx react-native-asset');
-  logger.newline();
-  logger.info('  4. Import and use the Icon component:');
-  logger.info(`     import { Icon } from './${config.output.component_file.replace(/\.(tsx?|jsx?)$/, '')}';`);
-  logger.info(`     <Icon name="${config.css_prefix || 'icon-'}${icons[0]?.name || 'example'}" size={24} color="#000" />`);
+
+  if (skipLink) {
+    logger.info('Skipped auto-link. Manual steps:');
+    logger.info('  1. npm install react-native-vector-icons');
+    logger.info(`  2. Add "./${path.dirname(config.output.font_file)}/" to assets in react-native.config.js`);
+    logger.info('  3. npx react-native-asset');
+    logger.newline();
+  }
+
+  logger.info('Usage:');
+  logger.info(`  import { Icon } from './${config.output.component_file.replace(/\.(tsx?|jsx?)$/, '')}';`);
+  logger.info(`  <Icon name="${config.css_prefix || 'icon-'}${icons[0]?.name || 'example'}" size={24} color="#000" />`);
 }
 
 export { loadSvgs } from './svg-loader';
