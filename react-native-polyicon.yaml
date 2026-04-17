@@ -1,0 +1,25 @@
+# react-native-polyicon configuration
+# Docs: https://github.com/user/react-native-polyicon
+
+# Icon set name - becomes the font family name
+name: AppIcons
+
+# Custom React Native component name (auto-derived from name if omitted)
+# component_name: AppIcon
+
+# CSS prefix for icon names in Fontello config (default: "icon-")
+css_prefix: "icon-"
+
+output:
+  # Output .ttf font file path
+  font_file: src/assets/fonts/app-icons.ttf
+
+  # Output Fontello-compatible config.json path
+  config_file: src/icons/config.json
+
+  # Output React Native Icon component path (.tsx, .ts, .jsx, or .js)
+  component_file: src/icons/Icon.tsx
+
+input:
+  # Directory containing source SVG files
+  svg_dir: assets/icons/svg

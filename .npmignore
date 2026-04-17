@@ -1,0 +1,7 @@
+src/
+tsconfig.json
+.gitignore
+example/
+assets/
+*.tgz
+.DS_Store
