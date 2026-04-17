@@ -4,7 +4,7 @@ import { Logger } from '../../utils/logger';
 import { DEFAULT_CONFIG } from '../../config/config';
 
 const CONFIG_TEMPLATE = `# react-native-polyicon configuration
-# Docs: https://github.com/user/react-native-polyicon
+# Docs: https://github.com/wmt-mob-tushar/react-native-polyicon
 
 # Icon set name - becomes the font family name
 name: AppIcons

@@ -8,6 +8,7 @@
 
 [![npm version](https://img.shields.io/npm/v/react-native-polyicon.svg)](https://www.npmjs.com/package/react-native-polyicon)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![GitHub](https://img.shields.io/badge/GitHub-repo-blue.svg)](https://github.com/wmt-mob-tushar/react-native-polyicon)
 </div>
 
 -----
